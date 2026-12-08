@@ -1,12 +1,16 @@
 
 import os
 import secrets
+from pathlib import Path
 
 from fastapi import Depends, File, Header, HTTPException, UploadFile
 from app.face_engine import extract_embedding
+from dotenv import load_dotenv
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from app.face_engine import extract_embedding, compare_embeddings
+
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 app = FastAPI(
     title="Face Attendance AI Service",
