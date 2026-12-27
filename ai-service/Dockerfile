@@ -5,12 +5,15 @@ ENV PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
+
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-       libgomp1 \
-       libglib2.0-0 \
-       libstdc++6 \
+        libgomp1 \
+        libglib2.0-0 \
+        libstdc++6 \
+        libgl1 \
     && rm -rf /var/lib/apt/lists/*
+
 
 COPY requirements.txt .
 
@@ -25,4 +28,4 @@ USER aiuser
 
 EXPOSE 8001
 
-CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8001", "--workers", "1"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001", "--workers", "1"]

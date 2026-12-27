@@ -1,0 +1,56 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    init: true
+    env_file:
+      - ./backend/.env.production
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings
+      FACE_AI_SERVICE_URL: http://ai-service:8001
+    expose:
+      - "8000"
+    depends_on:
+      ai-service:
+        condition: service_healthy
+    networks:
+      - attendiq-private
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    init: true
+    env_file:
+      - ./ai-service/.env.production
+    expose:
+      - "8001"
+    networks:
+      - attendiq-private
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health/', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+
+networks:
+  attendiq-private:
+    driver: bridge

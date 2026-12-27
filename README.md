@@ -17,5 +17,5 @@ Django's SSL redirect, secure session/CSRF cookies, and HSTS are enabled in
 reverse proxy that forwards `X-Forwarded-Proto: https`; set the production
 host, CORS, and CSRF trusted origins in the environment. The example uses
 production-oriented HTTPS URLs. For local HTTP development, use local origins
-and set `DJANGO_SECURE_SSL_REDIRECT`, `DJANGO_SESSION_COOKIE_SECURE`, and
+and set ``, `DJANGO_SESSION_COOKIE_SECURE`, and
 `DJANGO_CSRF_COOKIE_SECURE` to `False`. Keep all three enabled in production.
