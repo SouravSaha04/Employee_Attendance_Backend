@@ -1,4 +1,3 @@
-# ExamPortal
 
 ## Environment configuration
 
